@@ -1,0 +1,272 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#eef8f4;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",Arial,sans-serif;color:#2a3c38}body{touch-action:none}button{border:0;background:none;padding:0;font:inherit;color:inherit}#app{position:relative;width:100vw;height:100dvh;min-height:100vh;overflow:hidden;background:linear-gradient(180deg,#f8fcf9 0%,#e7f4ef 100%)}#mapViewport{position:absolute;inset:0;overflow:hidden;touch-action:none;background:#dcefe9;cursor:grab}#mapViewport.dragging{cursor:grabbing}.waterGlow{position:absolute;inset:-25%;z-index:1;pointer-events:none;background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.24),transparent 28%),radial-gradient(circle at 80% 76%,rgba(21,174,169,.18),transparent 34%),linear-gradient(120deg,transparent 42%,rgba(255,255,255,.18) 48%,transparent 56%);mix-blend-mode:screen;animation:waterDrift 9s ease-in-out infinite alternate}@keyframes waterDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,1.5%,0) scale(1.04)}}#mapWorld{position:absolute;left:0;top:0;width:1615px;height:891px;transform-origin:0 0;will-change:transform;z-index:2}#mapImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}.spot{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-50%);transform-origin:center bottom;cursor:pointer;z-index:2;filter:drop-shadow(0 14px 16px rgba(37,77,73,.18));will-change:transform;touch-action:manipulation;animation:spotBreathe 4.2s ease-in-out infinite;animation-delay:var(--delay)}@keyframes spotBreathe{0%,100%{margin-top:0;filter:drop-shadow(0 14px 16px rgba(37,77,73,.18))}50%{margin-top:-7px;filter:drop-shadow(0 20px 20px rgba(37,77,73,.22))}}.spot .building{position:relative;z-index:2;display:block;width:100%;user-select:none;pointer-events:none}.shadowBlob{position:absolute;left:50%;bottom:8%;z-index:1;width:72%;height:20%;border-radius:50%;background:rgba(43,92,86,.16);filter:blur(8px);transform:translateX(-50%);animation:shadowPulse 4.2s ease-in-out infinite;animation-delay:var(--delay)}@keyframes shadowPulse{0%,100%{opacity:.38;transform:translateX(-50%) scale(1)}50%{opacity:.24;transform:translateX(-50%) scale(.86)}}.spot .label{position:relative;z-index:3;display:block;width:88%;max-width:190px;margin:-4px auto 0;user-select:none;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(255,255,255,.75))}.spot[data-key="haiguan"] .label,.spot[data-key="xianzhi"] .label{width:92%;max-width:215px}.spot[data-key="haitang"] .label{width:105%;max-width:180px}.spot[data-key="yantian"] .label{width:95%;max-width:190px}.spot[data-key="gangshen"] .label{width:95%;max-width:190px}.spot:active{filter:drop-shadow(0 10px 13px rgba(37,77,73,.16))}.halo{position:absolute;left:50%;top:58%;z-index:0;width:78%;aspect-ratio:1;border:4px solid rgba(23,195,183,.88);border-radius:50%;transform:translate(-50%,-50%) rotateX(62deg);opacity:0;pointer-events:none;box-shadow:0 0 22px rgba(23,195,183,.58),inset 0 0 16px rgba(23,195,183,.4)}.spot.selected{z-index:8}.spot.selected .halo{animation:haloPulse 1.05s ease-in-out infinite}.spot.selected .building{animation:selectedPop .5s cubic-bezier(.18,1.3,.3,1)}@keyframes selectedPop{0%{transform:scale(.96)}60%{transform:scale(1.055)}100%{transform:scale(1)}}@keyframes haloPulse{0%{opacity:.18;transform:translate(-50%,-50%) rotateX(62deg) scale(.82)}45%{opacity:.96;transform:translate(-50%,-50%) rotateX(62deg) scale(1.18)}100%{opacity:.18;transform:translate(-50%,-50%) rotateX(62deg) scale(.82)}}.titleMark{position:absolute;z-index:18;left:14px;top:calc(12px + env(safe-area-inset-top));width:min(44vw,188px);height:auto;pointer-events:none;filter:drop-shadow(0 8px 18px rgba(34,70,66,.12));animation:titleIn .55s ease both}@keyframes titleIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}.backMapBtn{position:absolute;z-index:19;left:16px;top:calc(68px + env(safe-area-inset-top));padding:7px 12px;border-radius:999px;background:rgba(255,255,250,.58);border:1px solid rgba(73,116,111,.16);backdrop-filter:blur(10px);font-size:12px;color:rgba(46,75,70,.72);box-shadow:0 8px 18px rgba(40,80,76,.08);transition:.25s}.backMapBtn:active{transform:scale(.96);background:rgba(255,255,250,.78)}.hidden{display:none!important}.zoomPanel{position:absolute;z-index:12;left:18px;bottom:calc(144px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:0}.zoomBtn{width:56px;height:56px;border-radius:16px;filter:drop-shadow(0 8px 18px rgba(41,65,62,.14));overflow:hidden;transition:transform .18s ease}.zoomBtn:active{transform:scale(.94)}.zoomBtn img{width:100%;height:100%;display:block;pointer-events:none}.guidePanel{position:absolute;z-index:14;left:50%;bottom:calc(54px + env(safe-area-inset-bottom));width:min(82vw,320px);transform:translateX(-50%);display:block;transition:opacity .28s ease,transform .42s cubic-bezier(.18,1,.25,1);filter:drop-shadow(0 12px 22px rgba(40,80,76,.16));pointer-events:auto}.guidePanel.fromBottom{transform:translateX(-50%) translateY(130%);opacity:0}.guidePanel.show{transform:translateX(-50%) translateY(0);opacity:1}.guidePanel.pulse{animation:guidePulse 1.8s ease-in-out infinite}@keyframes guidePulse{0%,100%{filter:drop-shadow(0 12px 22px rgba(40,80,76,.16))}50%{filter:drop-shadow(0 16px 28px rgba(25,161,153,.26))}}.guidePanel:active{transform:translateX(-50%) scale(.985)}.guidePanel.fromBottom:active{transform:translateX(-50%) translateY(130%)}.guidePanel.show:active{transform:translateX(-50%) scale(.985)}.guideCard{width:100%;display:block;user-select:none;pointer-events:none}.modal{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:rgba(20,48,45,.18);backdrop-filter:blur(8px);animation:modalFade .22s ease}.modalCard{position:relative;width:min(84vw,320px);padding:26px 22px 24px;border-radius:24px;background:rgba(255,255,250,.94);box-shadow:0 18px 60px rgba(37,77,73,.22);text-align:left;animation:cardUp .35s cubic-bezier(.18,1,.25,1)}@keyframes modalFade{from{opacity:0}to{opacity:1}}@keyframes cardUp{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}.modalClose{position:absolute;right:14px;top:10px;width:34px;height:34px;border-radius:50%;font-size:26px;line-height:34px;color:#49615d}.modalCard h2{margin:0 0 10px;font-size:20px;letter-spacing:.06em}.modalCard p{margin:0;font-size:14px;line-height:1.8;color:#5c6d69}.loadingPage{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(150deg,#ffffff 0%,#edf8f4 48%,#dff4ee 100%);opacity:0;pointer-events:none;transition:opacity .45s ease}.loadingPage.active{opacity:1;pointer-events:auto}.loadingVeil{position:absolute;inset:-30%;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.62) 48%,transparent 62%);animation:veilMove 1.5s ease-in-out infinite}@keyframes veilMove{from{transform:translateX(-16%)}to{transform:translateX(16%)}}.loadingBox{position:relative;z-index:2;text-align:center;transform:translateY(-10px);animation:loadingRise .45s ease both}.loadingBox img{width:96px;height:96px;object-fit:contain}.loadingBox p{margin:8px 0 0;font-size:15px;font-weight:600;letter-spacing:.08em;color:#2f2827}@keyframes loadingRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(-10px)}}@media (min-width:600px){#app{max-width:430px;margin:0 auto}.zoomPanel{left:22px}}@media (max-height:720px){.guidePanel{bottom:calc(32px + env(safe-area-inset-bottom));}.zoomPanel{bottom:calc(112px + env(safe-area-inset-bottom));}.backMapBtn{top:calc(58px + env(safe-area-inset-top));}}
+
+
+/* =========================
+   V6 游戏内嵌层与返回按钮
+   ========================= */
+.gameLayer{
+  position:absolute;
+  inset:0;
+  z-index:70;
+  display:block;
+  background:linear-gradient(145deg,#f8fffb 0%,#e7f5f0 45%,#d8eee8 100%);
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.015);
+  transition:opacity .55s ease,transform .65s cubic-bezier(.18,1,.25,1);
+}
+.gameLayer.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+.gameFade{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(229,248,242,.68) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 100%);
+  mix-blend-mode:screen;
+}
+.gameBackBtn{
+  position:absolute;
+  z-index:5;
+  left:calc(12px + env(safe-area-inset-left));
+  top:calc(12px + env(safe-area-inset-top));
+  padding:7px 12px;
+  border-radius:999px;
+  background:rgba(255,255,250,.55);
+  border:1px solid rgba(58,113,106,.18);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:rgba(40,76,70,.72);
+  font-size:12px;
+  letter-spacing:.04em;
+  box-shadow:0 8px 22px rgba(38,85,78,.10);
+  transition:transform .18s ease,background .2s ease,opacity .2s ease;
+}
+.gameBackBtn:active{transform:scale(.96);background:rgba(255,255,250,.8)}
+.gameFrame{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#f5fbf8;
+}
+#app.game-open .titleMark,
+#app.game-open .zoomPanel,
+#app.game-open .guidePanel,
+#app.game-open .backMapBtn{
+  opacity:0;
+  pointer-events:none;
+}
+#app.game-open #mapViewport{
+  filter:blur(4px) saturate(.96);
+  transition:filter .45s ease;
+}
+
+/* V6：loading 需要盖在 iframe 过渡层之上，等 iframe 加载完成后再淡出。 */
+.loadingPage{z-index:90}
+
+/* =========================
+   V7 Ultimate 视觉与交互增强
+   ========================= */
+:root{
+  --glass-bg:rgba(255,255,250,.58);
+  --glass-border:rgba(73,116,111,.16);
+}
+#app::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 18%,rgba(255,255,255,.34),transparent 24%),
+    radial-gradient(circle at 78% 80%,rgba(32,183,170,.10),transparent 30%),
+    linear-gradient(180deg,rgba(255,255,255,.16),transparent 18%,rgba(210,238,229,.08));
+  mix-blend-mode:soft-light;
+}
+#mapViewport{
+  background:#d7eee7;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+#mapImage,
+.spot .building,
+.spot .label,
+.titleMark,
+.guideCard,
+.zoomBtn img{
+  image-rendering:auto;
+  -webkit-transform:translateZ(0);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.spot{
+  transform:translate(-50%,-50%) scale(var(--float-scale,1));
+  transition:filter .22s ease;
+  animation:spotFloatV7 4.8s ease-in-out infinite;
+  animation-delay:var(--delay);
+}
+@keyframes spotFloatV7{
+  0%,100%{margin-top:0;filter:drop-shadow(0 14px 16px rgba(37,77,73,.16))}
+  50%{margin-top:-9px;filter:drop-shadow(0 22px 22px rgba(37,77,73,.22))}
+}
+.spot .building{
+  transform-origin:center bottom;
+}
+.spot .label{
+  transform:scale(var(--label-scale,1));
+  transform-origin:center top;
+  image-rendering:-webkit-optimize-contrast;
+  filter:drop-shadow(0 4px 5px rgba(255,255,255,.82));
+}
+.spot.selected{
+  filter:drop-shadow(0 18px 24px rgba(23,126,119,.24));
+}
+.spot.selected::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:70%;
+  aspect-ratio:1;
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotateX(62deg);
+  border:2px solid rgba(56,214,200,.5);
+  animation:haloExpandV7 1.3s ease-out infinite;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes haloExpandV7{
+  from{opacity:.72;transform:translate(-50%,-50%) rotateX(62deg) scale(.74)}
+  to{opacity:0;transform:translate(-50%,-50%) rotateX(62deg) scale(1.48)}
+}
+.titleMark{
+  animation:titleIn .55s ease both,titleBreathV7 4.6s ease-in-out .8s infinite;
+}
+@keyframes titleBreathV7{
+  0%,100%{filter:drop-shadow(0 8px 18px rgba(34,70,66,.12));transform:translateY(0)}
+  50%{filter:drop-shadow(0 10px 22px rgba(34,110,101,.18));transform:translateY(-1px)}
+}
+.zoomBtn,.guidePanel,.backMapBtn,.gameBackBtn{
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.zoomBtn{
+  will-change:transform;
+}
+.guidePanel{
+  will-change:transform,opacity,filter;
+}
+.loadingPage{
+  background:
+    radial-gradient(circle at 50% 38%,rgba(255,255,255,.96),rgba(255,255,255,.55) 28%,transparent 46%),
+    linear-gradient(150deg,#ffffff 0%,#edf8f4 48%,#dff4ee 100%);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.loadingBox{
+  padding:18px 24px 16px;
+  border-radius:28px;
+  background:rgba(255,255,250,.48);
+  border:1px solid rgba(77,134,127,.12);
+  box-shadow:0 18px 50px rgba(38,88,80,.12);
+}
+.loadingBox img{
+  width:108px;
+  height:108px;
+}
+.loadingBox p{
+  color:#304844;
+}
+.modalCard{
+  border:1px solid rgba(73,116,111,.12);
+}
+.gameLayer{
+  background:linear-gradient(145deg,#fafffc 0%,#e8f6f1 45%,#d5eee7 100%);
+}
+.gameFrame{
+  color-scheme:light;
+}
+@supports (height:100svh){
+  #app{height:100svh;}
+}
+@media (max-width:430px){
+  .titleMark{width:min(46vw,180px)}
+  .zoomBtn{width:54px;height:54px}
+}
+
+/* =========================
+   V7.1 微调：缩放按钮右上角 + 去除按键毛玻璃
+   ========================= */
+.zoomPanel{
+  left:auto !important;
+  right:calc(16px + env(safe-area-inset-right)) !important;
+  top:calc(18px + env(safe-area-inset-top)) !important;
+  bottom:auto !important;
+  z-index:20;
+}
+.zoomBtn,
+.guidePanel,
+.backMapBtn,
+.gameBackBtn{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+.zoomBtn{
+  background:transparent !important;
+  box-shadow:none !important;
+  filter:none !important;
+  border-radius:0;
+  overflow:visible;
+}
+.backMapBtn,
+.gameBackBtn{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:rgba(40,76,70,.68);
+  text-shadow:0 1px 3px rgba(255,255,255,.72);
+}
+.backMapBtn:active,
+.gameBackBtn:active{
+  background:transparent !important;
+}
+.guidePanel{
+  background:transparent !important;
+  box-shadow:none !important;
+}
+@media (min-width:600px){
+  .zoomPanel{
+    left:auto !important;
+    right:calc(18px + env(safe-area-inset-right)) !important;
+  }
+}
+@media (max-height:720px){
+  .zoomPanel{
+    top:calc(14px + env(safe-area-inset-top)) !important;
+    bottom:auto !important;
+  }
+}
+
+/* =========================
+   V7.2 文字高清独立层
+   思路：文字 PNG 从 mapWorld 缩放层拆出，使用屏幕坐标定位，不参与地图动态缩放。
+   ========================= */
+#labelLayer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;}
+.mapLabel{position:absolute;left:0;top:0;display:block;width:clamp(118px,34vw,176px);height:auto;user-select:none;pointer-events:none;image-rendering:auto;-webkit-transform:translateZ(0);transform:translateZ(0);backface-visibility:hidden;filter:drop-shadow(0 4px 5px rgba(255,255,255,.82));will-change:transform;contain:layout paint style;}
+.mapLabel[data-key="xianzhi"],.mapLabel[data-key="haiguan"]{width:clamp(136px,39vw,196px);}
+.mapLabel[data-key="haitang"]{width:clamp(112px,31vw,162px);}
+.mapLabel[data-key="gangshen"],.mapLabel[data-key="yantian"]{width:clamp(124px,35vw,184px);}
+.spot .label{display:none !important;}
+#app.game-open #labelLayer{opacity:0;pointer-events:none;transition:opacity .25s ease;}
+@media (min-width:600px){.mapLabel{width:150px}.mapLabel[data-key="xianzhi"],.mapLabel[data-key="haiguan"]{width:172px}.mapLabel[data-key="haitang"]{width:138px}}
+
+/* V8 古海塘点位优化：替换新 PNG 后放大，并向左下移动避开河道 */
+.mapLabel[data-key="haitang"]{width:clamp(132px,36vw,184px);}
+@media (min-width:600px){.mapLabel[data-key="haitang"]{width:154px}}

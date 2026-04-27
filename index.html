@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>漕泾五古互动地图入口页 V8.1</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preload" as="image" href="./public/map.png" />
+</head>
+<body>
+  <main id="app">
+    <section id="mapViewport" aria-label="漕泾五古互动地图">
+      <div class="waterGlow"></div>
+      <div id="mapWorld">
+        <img id="mapImage" src="./public/map.png" alt="漕泾五古地图" draggable="false" />
+
+        <button class="spot" data-key="yantian" data-name="古盐田" data-type="game" data-url="https://xdyhcd.github.io/CAOJING-SALT-MAKING-V2/" style="--x:24%;--y:66%;--w:210px;--delay:.1s;">
+          <span class="halo"></span><span class="shadowBlob"></span>
+          <img class="building" src="./public/yantian.png" alt="古盐田" draggable="false" />
+        </button>
+
+        <button class="spot" data-key="xianzhi" data-name="古县治" data-type="game" data-url="https://xdyhcd.github.io/CAOJING-TOWN-RULE-V2/" style="--x:67%;--y:45%;--w:245px;--delay:.35s;">
+          <span class="halo"></span><span class="shadowBlob"></span>
+          <img class="building" src="./public/xianzhi.png" alt="古县治" draggable="false" />
+        </button>
+
+        <button class="spot" data-key="gangshen" data-name="古冈身" data-type="game" data-url="https://xdyhcd.github.io/CAOJING-AECHAEOLOGY-V2/" style="--x:35%;--y:25%;--w:205px;--delay:.6s;">
+          <span class="halo"></span><span class="shadowBlob"></span>
+          <img class="building" src="./public/gangshen.png" alt="古冈身" draggable="false" />
+        </button>
+
+        <button class="spot" data-key="haiguan" data-name="古海关" data-type="info" style="--x:71%;--y:70%;--w:245px;--delay:.85s;">
+          <span class="halo"></span><span class="shadowBlob"></span>
+          <img class="building" src="./public/haiguan.png" alt="古海关" draggable="false" />
+        </button>
+
+        <button class="spot" data-key="haitang" data-name="古海塘" data-type="info" style="--x:35%;--y:80%;--w:238px;--delay:1.05s;">
+          <span class="halo"></span><span class="shadowBlob"></span>
+          <img class="building" src="./public/haitang.png" alt="古海塘" draggable="false" />
+        </button>
+      </div>
+      <!-- V7.2：文字说明独立高清层，不再放进 mapWorld 缩放层，避免 PNG 文本发糊。 -->
+      <div id="labelLayer" aria-hidden="true">
+        <img class="mapLabel" data-key="yantian" src="./public/text-yan.png" alt="" draggable="false" />
+        <img class="mapLabel" data-key="xianzhi" src="./public/text-xian.png" alt="" draggable="false" />
+        <img class="mapLabel" data-key="gangshen" src="./public/text-gang.png" alt="" draggable="false" />
+        <img class="mapLabel" data-key="haiguan" src="./public/text-hai.png" alt="" draggable="false" />
+        <img class="mapLabel" data-key="haitang" src="./public/text-shang.png" alt="" draggable="false" />
+      </div>
+    </section>
+
+    <img class="titleMark" src="./public/title.png" alt="漕泾五古" draggable="false" />
+    <button id="backMapBtn" class="backMapBtn hidden" type="button">返回地图</button>
+
+    <div class="zoomPanel" aria-label="地图缩放按钮">
+      <button id="zoomIn" class="zoomBtn"><img src="./public/zoomin.png" alt="放大" draggable="false" /></button>
+      <button id="zoomOut" class="zoomBtn"><img src="./public/zoomout.png" alt="缩小" draggable="false" /></button>
+    </div>
+
+    <button id="guidePanel" class="guidePanel" aria-label="五古引导状态栏">
+      <img id="guideImage" class="guideCard" src="./public/explain.png" alt="双指缩放，单指移动" draggable="false" />
+    </button>
+
+    <section id="infoModal" class="modal hidden" aria-hidden="true">
+      <div class="modalCard">
+        <button id="modalClose" class="modalClose" aria-label="关闭">×</button>
+        <h2 id="modalTitle">五古点位</h2>
+        <p id="modalText">这里将展示点位介绍。</p>
+      </div>
+    </section>
+
+    <section id="loadingPage" class="loadingPage hidden" aria-hidden="true">
+      <div class="loadingVeil"></div>
+      <div class="loadingBox">
+        <img src="./public/loading.gif" alt="加载中" draggable="false" />
+        <p>加载中...</p>
+      </div>
+    </section>
+
+    <!-- V8：调整古海塘点位位置与尺寸，保留文字高清独立层与 iframe 游戏层。 -->
+    <section id="gameLayer" class="gameLayer hidden" aria-hidden="true">
+      <div class="gameFade"></div>
+      <button id="gameBackBtn" class="gameBackBtn" type="button" aria-label="返回地图">返回地图</button>
+      <iframe id="gameFrame" class="gameFrame" title="五古互动小游戏" src="about:blank" allow="fullscreen; autoplay; accelerometer; gyroscope" loading="eager"></iframe>
+    </section>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>
